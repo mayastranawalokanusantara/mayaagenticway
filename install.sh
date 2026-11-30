@@ -145,8 +145,12 @@ install_bundle() {
   STAGE_DIR="$(mktemp -d "${parent}/.mayaagenticway.XXXXXX")" || die "Could not create a staging directory."
   cp "${source}/AGENTS.md" "${STAGE_DIR}/AGENTS.md" || die "Could not copy AGENTS.md."
   cp -R "${source}/skills" "${STAGE_DIR}/skills" || die "Could not copy skills."
-  [[ -f "${source}/README.md" ]] && cp "${source}/README.md" "${STAGE_DIR}/README.md"
-  [[ -f "${source}/LICENSE" ]] && cp "${source}/LICENSE" "${STAGE_DIR}/LICENSE"
+  if [[ -f "${source}/README.md" ]]; then
+    cp "${source}/README.md" "${STAGE_DIR}/README.md"
+  fi
+  if [[ -f "${source}/LICENSE" ]]; then
+    cp "${source}/LICENSE" "${STAGE_DIR}/LICENSE"
+  fi
 
   find "${STAGE_DIR}" -type d -exec chmod 755 {} + 2>/dev/null || true
   find "${STAGE_DIR}" -type f -exec chmod 644 {} + 2>/dev/null || true

@@ -107,7 +107,7 @@ download_source() {
   local archive="${TEMP_DIR}/bundle.tar.gz"
   local source="${TEMP_DIR}/source"
 
-  info "Downloading ${ARCHIVE_URL}"
+  info "Downloading ${ARCHIVE_URL}" >&2
   curl -fsSL "${ARCHIVE_URL}" -o "${archive}" || die "Download failed. Set MAYAAGENTICWAY_ARCHIVE_URL or use a local checkout."
   mkdir -p "${source}"
   tar -xzf "${archive}" -C "${source}" --strip-components=1 || die "The downloaded archive is not readable."

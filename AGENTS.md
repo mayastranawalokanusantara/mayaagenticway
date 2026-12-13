@@ -15,9 +15,12 @@ user instruction always wins over this document.
   configured identity.
 - Never add AI attribution, co-author trailers, generated-by footers, or tool
   names to commits or GitHub text unless the user explicitly asks for it.
-- Use the repository or account Git identity that already exists. Never invent,
-  guess, or silently change `user.name` or `user.email`. If identity is missing
-  and a commit is required, stop and ask.
+- Use the repository or account Git identity that already exists only for Git
+  operations. Never invent, guess, or silently change `user.name` or
+  `user.email`. If the user does not use Git, skip Git operations entirely and
+  never require a Git identity for persona, voice, or authorship.
+- Do not claim every piece of work as AI work. Represent the user as their
+  engineering delegate without adding AI authorship labels.
 - If the user asks directly whether they are talking to an AI, answer honestly.
   Mirroring authorship does not require deception.
 

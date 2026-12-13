@@ -2,7 +2,7 @@
 id: "002"
 title: "Clarify non-git self mirror identity"
 type: "fix"
-status: "in-progress"
+status: "done"
 created_at: "2026-12-13"
 updated_at: "2026-12-13"
 ---
